@@ -1,0 +1,16 @@
+fastapi
+uvicorn[standard]
+sqlalchemy[asyncio]
+asyncpg
+alembic
+pydantic[email]
+pydantic-settings
+celery[redis]
+redis
+structlog
+pdfplumber
+Pillow
+rapidfuzz
+python-multipart
+httpx
+flower

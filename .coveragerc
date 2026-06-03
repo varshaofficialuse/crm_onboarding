@@ -1,0 +1,35 @@
+[run]
+source = app
+omit =
+    # Sync Celery entry points — not callable under asyncio test runner
+    app/workers/utils.py
+    # Infrastructure boilerplate — covered via integration tests
+    app/core/database.py
+    app/core/redis.py
+    app/dependencies.py
+
+[report]
+exclude_lines =
+    # Standard pragmas
+    pragma: no cover
+    # Abstract methods
+    @abstractmethod
+    # Type checking guard
+    if TYPE_CHECKING:
+    # Unreachable
+    raise NotImplementedError
+    # Celery task wrapper: run_async entry point (requires live Celery worker)
+    return run_async\(with_session
+    # Health endpoint Celery inspector (requires live worker process)
+    inspector = celery_app\.control\.inspect
+    stats = inspector\.stats\(\)
+    celery_status = "running"
+    celery_status = "no_workers"
+    celery_status = "unavailable"
+    # Lifespan logger (runs only during actual server startup)
+    logger\.info\("startup"
+    logger\.info\("shutdown"
+    # Redis send on task completion (requires live Redis in tests)
+    await redis\.set\(
+    process_email\.delay\(
+    send_notification\.delay\(

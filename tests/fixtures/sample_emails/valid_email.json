@@ -1,0 +1,7 @@
+{
+  "sender_email": "john@example.com",
+  "sender_name": "John Doe",
+  "subject": "Onboarding",
+  "body_text": "Name: John Doe\nPhone: 9876543210\nAddress: 123 Main St",
+  "attachments": []
+}

@@ -1,0 +1,67 @@
+### Health
+GET http://localhost:8000/api/v1/health
+
+### Metrics
+GET http://localhost:8000/api/v1/metrics
+
+### Inbound email (no attachments)
+POST http://localhost:8000/api/v1/email/inbound
+Content-Type: multipart/form-data; boundary=----FormBoundary
+
+------FormBoundary
+Content-Disposition: form-data; name="sender_email"
+
+john@example.com
+------FormBoundary
+Content-Disposition: form-data; name="sender_name"
+
+John Doe
+------FormBoundary
+Content-Disposition: form-data; name="subject"
+
+Onboarding
+------FormBoundary
+Content-Disposition: form-data; name="body_text"
+
+Name: John Doe
+Phone: 9876543210
+Address: 123 Main St
+------FormBoundary
+Content-Disposition: form-data; name="message_id"
+
+msg-001
+------FormBoundary--
+
+### Inbound email — curl with file attachment
+# Run from terminal:
+# curl -X POST http://localhost:8000/api/v1/email/inbound \
+#   -F "sender_email=john@example.com" \
+#   -F "sender_name=John Doe" \
+#   -F "subject=Onboarding Application" \
+#   -F "body_text=Name: John Doe\nPhone: 9876543210\nAddress: Mumbai\nDOB: 01/01/1990" \
+#   -F "message_id=msg-multipart-001" \
+#   -F "files=@aadhaar.pdf"
+
+### List tickets
+GET http://localhost:8000/api/v1/tickets?page=1&page_size=20
+
+### Get ticket
+GET http://localhost:8000/api/v1/tickets/{{ticket_id}}
+
+### Update ticket status
+PATCH http://localhost:8000/api/v1/tickets/{{ticket_id}}/status
+Content-Type: application/json
+
+{"status":"processing","note":"manual update"}
+
+### Timeline
+GET http://localhost:8000/api/v1/tickets/{{ticket_id}}/timeline
+
+### Documents
+GET http://localhost:8000/api/v1/tickets/{{ticket_id}}/documents
+
+### Reprocess
+POST http://localhost:8000/api/v1/tickets/{{ticket_id}}/reprocess
+Content-Type: application/json
+
+{"reason":"Validation rules updated"}

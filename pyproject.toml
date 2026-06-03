@@ -1,0 +1,14 @@
+[project]
+name = "crm-onboarding"
+version = "1.0.0"
+description = "Email-driven CRM onboarding automation system"
+requires-python = ">=3.12"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+addopts = "--cov=app --cov-report=term-missing"
